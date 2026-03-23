@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technologie – Échographe portable (18GENSCMEAG1)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --step1: #0ea5e9;
+      --step2: #8b5cf6;
+      --step3: #10b981;
+      --step4: #f59e0b;
+      --step5: #ef4444;
+      --bonus: #6366f1;
+      --bg-cream: #F8F6F1;
+      --text-dark: #1e293b;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg-cream); color: var(--text-dark); line-height: 1.6; }
+    .container { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* HEADER */
+    header { text-align: center; margin-bottom: 2.5rem; padding: 2.5rem 2rem; background: linear-gradient(135deg, #fff 0%, #e0f2fe 100%); border-radius: 20px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--step1), var(--step2), var(--step3), var(--step4), var(--step5), var(--bonus)); }
+    .title-wrapper { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .title-badge { font-family: 'Quicksand', sans-serif; font-size: 1.9rem; font-weight: 800; padding: 0.3rem 0.9rem; border-radius: 8px; color: white; background: linear-gradient(135deg, #0284c7, #8b5cf6); animation: popIn 0.5s ease-out backwards; }
+    .title-text { font-family: 'Quicksand', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text-dark); animation: popIn 0.5s ease-out 0.15s backwards; }
+    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .subtitle { font-size: 1rem; color: #64748b; font-weight: 500; }
+    .parcours-overview { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; justify-content: center; }
+    .parcours-step { padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: white; }
+
+    /* INTRO */
+    .intro-box { background: linear-gradient(135deg, #ffffff, #f0f9ff); border-left: 5px solid var(--step1); border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
+    .intro-box h2 { font-family: 'Quicksand', sans-serif; font-size: 1.15rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .intro-box p { font-size: 0.95rem; color: #444; margin-bottom: 0.5rem; }
+
+    /* TILES */
+    .tile { margin-bottom: 1.2rem; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s ease; }
+    .tile:hover { transform: translateY(-2px); }
+    .tile-header { padding: 1.2rem 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: white; font-weight: 700; font-size: 1.05rem; }
+    .tile-header .title-group { display: flex; align-items: center; gap: 0.5rem; flex: 1; }
+    .tile-header .step-num { font-family: 'Fira Code', monospace; font-size: 0.75rem; background: rgba(255,255,255,0.25); padding: 0.15rem 0.5rem; border-radius: 10px; }
+    .tile-header .arrow { font-size: 1.1rem; transition: transform 0.3s; }
+    .tile.open .tile-header .arrow { transform: rotate(180deg); }
+    .tile-content { background: white; max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .tile.open .tile-content { max-height: 10000px; }
+    .tile-content-inner { padding: 1.5rem; }
+
+    .tile-step1 .tile-header { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+    .tile-step2 .tile-header { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .tile-step3 .tile-header { background: linear-gradient(135deg, #059669, #10b981); }
+    .tile-step4 .tile-header { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+    h3 { font-family: 'Quicksand', sans-serif; font-size: 1.05rem; margin-bottom: 0.7rem; color: var(--text-dark); }
+    h4 { font-family: 'Quicksand', sans-serif; font-size: 0.97rem; margin-bottom: 0.5rem; }
+    p { margin-bottom: 0.7rem; color: #555; font-size: 0.93rem; }
+
+    /* ZONE DE RÉPONSE ÉLÈVE */
+    .question-block { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 1.3rem; margin-bottom: 1.2rem; }
+    .question-block h3 { color: var(--text-dark); margin-bottom: 0.5rem; }
+    .question-context { background: #eff6ff; border-left: 4px solid var(--step1); border-radius: 8px; padding: 0.9rem 1rem; margin-bottom: 1rem; font-size: 0.88rem; color: #1d4ed8; }
+    .question-context.green { background: #f0fdf4; border-left-color: var(--step3); color: #065f46; }
+    .question-context.purple { background: #f5f3ff; border-left-color: var(--step2); color: #4c1d95; }
+    .question-context.orange { background: #fffbeb; border-left-color: var(--step4); color: #92400e; }
+
+    .answer-zone { margin-top: 0.8rem; }
+    .answer-zone label { font-size: 0.82rem; font-weight: 700; color: #64748b; margin-bottom: 0.4rem; display: block; }
+    .answer-textarea { width: 100%; min-height: 90px; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 0.8rem; font-family: 'Nunito', sans-serif; font-size: 0.88rem; color: #334155; background: white; resize: vertical; transition: border-color 0.2s; }
+    .answer-textarea:focus { outline: none; border-color: var(--step1); border-style: solid; }
+
+    /* BOUTON VOIR RÉPONSE */
+    .btn-reveal { margin-top: 0.8rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.2rem; background: linear-gradient(135deg, #1e293b, #334155); color: white; border: none; border-radius: 25px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: filter 0.2s, transform 0.15s; }
+    .btn-reveal:hover { filter: brightness(1.2); transform: scale(1.02); }
+    .btn-reveal.revealed { background: linear-gradient(135deg, #059669, #10b981); }
+
+    /* RÉPONSE CACHÉE */
+    .answer-reveal { display: none; margin-top: 1rem; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 2px solid #86efac; border-radius: 12px; padding: 1.2rem; animation: fadeIn 0.35s ease; }
+    .answer-reveal.show { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .answer-reveal h4 { color: #065f46; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.4rem; }
+    .answer-reveal p { color: #166534; font-size: 0.88rem; margin-bottom: 0.4rem; }
+    .answer-reveal p:last-child { margin-bottom: 0; }
+
+    /* TABLEAUX */
+    .corr-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 0.8rem 0; }
+    .corr-table th { background: linear-gradient(135deg, #1e293b, #334155); color: white; padding: 0.6rem 0.7rem; text-align: center; font-family: 'Quicksand', sans-serif; }
+    .corr-table th:first-child { text-align: left; }
+    .corr-table td { padding: 0.6rem 0.7rem; border: 1px solid #e2e8f0; text-align: center; vertical-align: middle; }
+    .corr-table td:first-child { text-align: left; font-weight: 700; background: #f8fafc; }
+    .corr-table .check { color: #059669; font-size: 1.1rem; font-weight: 900; }
+    .corr-table .given { background: #f1f5f9; color: #64748b; font-size: 0.75rem; font-style: italic; }
+    .corr-table .answer-cell { background: linear-gradient(135deg, #f0fdf4, #dcfce7); font-weight: 700; color: #065f46; }
+
+    /* PROGRAMME BLOCS */
+    .prog-container { background: #1e293b; border-radius: 14px; padding: 1.2rem; margin: 0.8rem 0; }
+    .prog-block { border-radius: 8px; padding: 0.45rem 1rem; margin: 0.2rem 0; font-family: 'Fira Code', monospace; font-size: 0.79rem; color: white; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .prog-block.start { background: #1d7fb0; }
+    .prog-block.repeat { background: #d97706; }
+    .prog-block.condition { background: #f59e0b; color: #1e293b; }
+    .prog-block.action { background: #0284c7; }
+    .prog-block.sinon { background: #64748b; }
+    .prog-block.answer { background: #059669; border: 2px solid #34d399; }
+    .prog-block.i1 { margin-left: 1.5rem; }
+    .prog-block.i2 { margin-left: 3rem; }
+    .prog-block.i3 { margin-left: 4.5rem; }
+    .prog-block.i4 { margin-left: 6rem; }
+    .answer-badge { background: rgba(255,255,255,0.3); border-radius: 6px; padding: 0.1rem 0.4rem; font-size: 0.67rem; }
+
+    /* VIDE ÉLÈVE dans le programme */
+    .prog-blank { display: inline-block; background: rgba(255,255,255,0.15); border: 2px dashed rgba(255,255,255,0.5); border-radius: 6px; padding: 0.1rem 1.2rem; min-width: 80px; color: rgba(255,255,255,0.4); font-style: italic; font-size: 0.72rem; }
+
+    /* COMPARAISON */
+    .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0.8rem 0; }
+    @media (max-width: 600px) { .comp-grid { grid-template-columns: 1fr; } }
+    .comp-card { border-radius: 12px; padding: 1.1rem; }
+    .comp-card.bad { background: #fef9c3; border: 2px solid #eab308; }
+    .comp-card.good { background: #dcfce7; border: 2px solid #22c55e; }
+    .comp-card h4 { margin-bottom: 0.6rem; }
+    .comp-card.bad h4 { color: #854d0e; }
+    .comp-card.good h4 { color: #166534; }
+    .comp-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 0.25rem 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .comp-row:last-child { border: none; }
+    .comp-row .lbl { color: #64748b; }
+    .comp-row .val { font-family: 'Fira Code', monospace; font-weight: 700; }
+
+    /* TIPS & WARNINGS */
+    .tip-box { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 1px solid #a78bfa; border-radius: 10px; padding: 0.85rem 1rem; margin: 0.8rem 0; display: flex; gap: 0.7rem; }
+    .tip-box .ti { font-size: 1.2rem; flex-shrink: 0; }
+    .tip-box p { margin: 0; font-size: 0.86rem; color: #4c1d95; }
+    .plusvalue { background: linear-gradient(135deg, #d1fae5, #a7f3d0); padding: 0.85rem; border-radius: 8px; margin-top: 0.8rem; }
+    .plusvalue h5 { color: #065f46; font-size: 0.83rem; margin-bottom: 0.25rem; }
+    .plusvalue p { color: #065f46; font-size: 0.83rem; margin: 0; }
+
+    /* WINNER CARD */
+    .winner-card { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border: 2px solid #10b981; border-radius: 12px; padding: 1rem 1.3rem; display: flex; align-items: center; gap: 0.9rem; margin-top: 0.8rem; }
+    .winner-card .trophy { font-size: 2rem; }
+    .winner-card h4 { color: #065f46; margin-bottom: 0.2rem; }
+    .winner-card p { color: #065f46; font-size: 0.84rem; margin: 0; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; margin-top: 1rem; }
+    .footer-main { color: #94a3b8; font-size: 0.86rem; margin-bottom: 0.8rem; }
+    .footer-credit { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #1e293b, #334155); color: #fff; border-radius: 25px; font-size: 0.82rem; font-weight: 600; }
+    .footer-credit .ai-badge { background: linear-gradient(135deg, var(--step1), var(--bonus)); padding: 0.15rem 0.45rem; border-radius: 10px; font-size: 0.68rem; }
+
+    @media (max-width: 600px) {
+      .title-badge { font-size: 1.3rem; }
+      .title-text { font-size: 1.15rem; }
+      .container { padding: 1rem; }
+      .tile-header { padding: 1rem; font-size: 0.95rem; }
+      .tile-content-inner { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="title-wrapper">
+      <span class="title-badge">🔬 TECHNOLOGIE</span>
+      <span class="title-text">Échographe portable</span>
+    </div>
+    <p class="subtitle">✨ 25 points · 30 minutes · Brevet des collèges</p>
+    <div class="parcours-overview">
+      <span class="parcours-step" style="background:var(--step1)">Q1 – Flux (6 pts)</span>
+      <span class="parcours-step" style="background:var(--step2)">Q2 – Transmission (5 pts)</span>
+      <span class="parcours-step" style="background:var(--step3)">Q3 – Batterie (6 pts)</span>
+      <span class="parcours-step" style="background:var(--step4)">Q4 – Programme LED (8 pts)</span>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <h2>💡 Contexte du sujet</h2>
+    <p>L'échographie est une technologie d'imagerie 2D permettant de visualiser certaines parties du corps humain. Un constructeur souhaite améliorer son échographe portable en intégrant : une <strong>transmission vidéo HD sans fil</strong>, une <strong>meilleure batterie</strong> et un <strong>voyant d'état de charge</strong>.</p>
+    <p>Pour chaque question : lis l'énoncé, réponds dans l'espace prévu, puis clique sur <strong>« Voir la réponse »</strong> pour vérifier.</p>
+  </div>
+
+  <!-- ===================== Q1 ===================== -->
+  <div class="tile tile-step1">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>⚡</span>
+        <span class="step-num">Question 1 — 6 pts</span>
+        <span>Nature et type de flux — Diagramme de blocs</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="question-block">
+          <h3>📋 Énoncé</h3>
+          <div class="question-context">
+            À l'aide du document 1, compléter le tableau en indiquant pour chaque flèche numérotée la <strong>nature de l'interaction</strong> et le <strong>type de flux</strong>. La flèche ⑥ est déjà donnée à titre d'exemple.
+          </div>
+
+          <div class="tip-box">
+            <span class="ti">💡</span>
+            <p><strong>Rappel :</strong> Un <strong>flux d'information</strong> transporte des données, signaux, consignes (Acquérir · Traiter · Communiquer). Un <strong>flux d'énergie</strong> transporte de l'électricité, un signal sonore, une onde (Alimenter · Distribuer · Convertir · Transmettre).</p>
+          </div>
+
+          <div class="answer-zone">
+            <label>✏️ Ton espace de réflexion — complète mentalement le tableau avant de vérifier :</label>
+            <textarea class="answer-textarea" placeholder="Ex : ① → courant électrique → flux d'énergie&#10;② → …"></textarea>
+          </div>
+
+          <button class="btn-reveal" onclick="revealAnswer(this, 'answer-q1')">👁️ Voir la réponse</button>
+
+          <div class="answer-reveal" id="answer-q1">
+            <h4>✅ Tableau corrigé</h4>
+            <table class="corr-table">
+              <thead>
+                <tr>
+                  <th>Flèche</th>
+                  <th>Signal sonore</th>
+                  <th>Signal lumineux</th>
+                  <th>Courant électrique</th>
+                  <th>Ondes radio (sans fil)</th>
+                  <th>Consigne utilisateur</th>
+                  <th>Flux d'énergie</th>
+                  <th>Flux d'information</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>①</td>
+                  <td></td><td></td>
+                  <td class="answer-cell">✔</td>
+                  <td></td><td></td>
+                  <td class="answer-cell">✔</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>②</td>
+                  <td></td><td></td><td></td><td></td>
+                  <td class="answer-cell">✔</td>
+                  <td></td>
+                  <td class="answer-cell">✔</td>
+                </tr>
+                <tr>
+                  <td>③</td>
+                  <td></td>
+                  <td class="answer-cell">✔</td>
+                  <td></td><td></td><td></td>
+                  <td></td>
+                  <td class="answer-cell">✔</td>
+                </tr>
+                <tr>
+                  <td>④</td>
+                  <td class="answer-cell">✔</td>
+                  <td></td><td></td><td></td><td></td>
+                  <td class="answer-cell">✔</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>⑤</td>
+                  <td></td><td></td><td></td>
+                  <td class="answer-cell">✔</td>
+                  <td></td>
+                  <td></td>
+                  <td class="answer-cell">✔</td>
+                </tr>
+                <tr>
+                  <td>⑥</td>
+                  <td></td>
+                  <td class="given">✔ (donné)</td>
+                  <td></td><td></td><td></td>
+                  <td></td>
+                  <td class="given">✔ (donné)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p><strong>① Connecteur d'alimentation → Module de gestion de l'énergie :</strong> courant électrique entrant → flux d'énergie.</p>
+            <p><strong>② Bouton M/A → Carte de traitement :</strong> consigne utilisateur (appui bouton) → flux d'information.</p>
+            <p><strong>③ Carte de traitement → Voyant témoin de connexion :</strong> signal lumineux → flux d'information.</p>
+            <p><strong>④ Émetteur ultrasons → Corps du patient :</strong> signal sonore (onde acoustique) → flux d'énergie.</p>
+            <p><strong>⑤ Tablette ↔ Module de communication :</strong> ondes radio sans fil (consignes + résultats) → flux d'information.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Q2 ===================== -->
+  <div class="tile tile-step2">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>📡</span>
+        <span class="step-num">Question 2 — 5 pts</span>
+        <span>Choix de la solution de transmission sans fil</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="question-block">
+          <h3>📋 Énoncé</h3>
+          <div class="question-context purple">
+            À l'aide du document 2 (graphique débit/portée), choisir la solution technique à intégrer pour la transmission vidéo en HD. Argumenter en précisant le ou les critères de choix.<br><br>
+            <strong>Débits nécessaires :</strong> image échographie = 128 kbits/s · vidéo HD = 10 Mbits/s
+          </div>
+
+          <div class="answer-zone">
+            <label>✏️ Ta réponse :</label>
+            <textarea class="answer-textarea" placeholder="Solution choisie : …&#10;Critère(s) : …&#10;Justification : …"></textarea>
+          </div>
+
+          <button class="btn-reveal" onclick="revealAnswer(this, 'answer-q2')">👁️ Voir la réponse</button>
+
+          <div class="answer-reveal" id="answer-q2">
+            <h4>✅ Réponse attendue</h4>
+            <div class="winner-card">
+              <div class="trophy">📶</div>
+              <div>
+                <h4>Solution choisie : Wi-Fi 802.11g / 802.11n</h4>
+                <p>C'est la seule technologie atteignant un débit de <strong>10 à 100 Mbits/s</strong>, suffisant pour la transmission vidéo HD.</p>
+              </div>
+            </div>
+            <div class="comp-grid" style="margin-top:0.8rem">
+              <div class="comp-card bad">
+                <h4>❌ Solutions éliminées</h4>
+                <div class="comp-row"><span class="lbl">NFC</span><span class="val">max ~100 kbits/s</span></div>
+                <div class="comp-row"><span class="lbl">Bluetooth V2-V4</span><span class="val">max ~1 Mbits/s</span></div>
+                <p style="font-size:0.8rem;margin-top:0.5rem;color:#854d0e;">Débit insuffisant pour la vidéo HD (10 Mbits/s requis).</p>
+              </div>
+              <div class="comp-card good">
+                <h4>✅ Solution retenue</h4>
+                <div class="comp-row"><span class="lbl">Wi-Fi 802.11g/n</span><span class="val">10–100 Mbits/s</span></div>
+                <div class="comp-row"><span class="lbl">Portée</span><span class="val">jusqu'à 100 m</span></div>
+                <p style="font-size:0.8rem;margin-top:0.5rem;color:#166534;">Seule solution avec un débit ≥ 10 Mbits/s.</p>
+              </div>
+            </div>
+            <p><strong>Critère déterminant :</strong> le débit. La vidéo HD nécessite au minimum 10 Mbits/s. Seul le Wi-Fi 802.11g/802.11n atteint ce seuil.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Q3 ===================== -->
+  <div class="tile tile-step3">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>🔋</span>
+        <span class="step-num">Question 3 — 6 pts</span>
+        <span>Choix de la batterie Li-ion vs Ni-Cd</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="question-block">
+          <h3>📋 Énoncé</h3>
+          <div class="question-context green">
+            Le constructeur remplace la batterie Ni-Cd par une batterie Li-ion. À l'aide du document 3 (tableau des caractéristiques), préciser les exigences <strong>déterminantes</strong> dans ce choix et argumenter.
+          </div>
+
+          <div class="answer-zone">
+            <label>✏️ Ta réponse :</label>
+            <textarea class="answer-textarea" placeholder="Exigence 1 : …&#10;Argumentation : …&#10;&#10;Exigence 2 : …&#10;Argumentation : …"></textarea>
+          </div>
+
+          <button class="btn-reveal" onclick="revealAnswer(this, 'answer-q3')">👁️ Voir la réponse</button>
+
+          <div class="answer-reveal" id="answer-q3">
+            <h4>✅ Réponse attendue</h4>
+            <div class="comp-grid">
+              <div class="comp-card bad">
+                <h4>🔴 Ni-Cd (ancienne batterie)</h4>
+                <div class="comp-row"><span class="lbl">Énergie/masse</span><span class="val">60 Wh/kg</span></div>
+                <div class="comp-row"><span class="lbl">Pollution</span><span class="val">Élevée</span></div>
+                <div class="comp-row"><span class="lbl">Prix/Wh</span><span class="val">0,60 €</span></div>
+                <div class="comp-row"><span class="lbl">Durée de vie</span><span class="val">2 à 3 ans</span></div>
+              </div>
+              <div class="comp-card good">
+                <h4>🟢 Li-ion (nouvelle batterie)</h4>
+                <div class="comp-row"><span class="lbl">Énergie/masse</span><span class="val">170 Wh/kg ✔</span></div>
+                <div class="comp-row"><span class="lbl">Pollution</span><span class="val">Faible ✔</span></div>
+                <div class="comp-row"><span class="lbl">Prix/Wh</span><span class="val">0,70 €</span></div>
+                <div class="comp-row"><span class="lbl">Durée de vie</span><span class="val">2 à 3 ans</span></div>
+              </div>
+            </div>
+            <p style="margin-top:0.8rem"><strong>Exigence 1 — Rapport énergie stockée / masse :</strong> la Li-ion stocke 170 Wh/kg contre 60 Wh/kg pour la Ni-Cd, soit presque 3 fois plus. Cela améliore significativement l'autonomie de l'appareil, objectif explicitement mentionné dans le cahier des charges.</p>
+            <p><strong>Exigence 2 — Source de pollution :</strong> la Li-ion est peu polluante (faible) alors que la Ni-Cd est très polluante (élevée), ce qui est un critère environnemental important.</p>
+            <p style="color:#64748b;font-size:0.82rem"><em>Note : le prix et la durée de vie ne sont pas des critères déterminants ici — la durée de vie est identique (2-3 ans) et le prix légèrement plus élevé est compensé par les avantages.</em></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Q4 ===================== -->
+  <div class="tile tile-step4">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>💻</span>
+        <span class="step-num">Question 4 — 8 pts</span>
+        <span>Compléter le programme de gestion du voyant LED</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="question-block">
+          <h3>📋 Énoncé</h3>
+          <div class="question-context orange">
+            À l'aide du document 4, compléter la modélisation du programme de gestion du voyant d'alimentation (LED tricolore) :<br><br>
+            • Batterie <strong>en charge</strong> → LED clignote <strong>orange</strong> (1 s allumée / 1 s éteinte)<br>
+            • Batterie en charge + <strong>chargée</strong> → LED <strong>verte</strong> (fixe)<br>
+            • Batterie <strong>déchargée</strong> → LED <strong>rouge</strong><br>
+            • Sinon → LED <strong>verte</strong>
+          </div>
+
+          <div class="answer-zone">
+            <label>✏️ Complète les 7 cases vides du programme ci-dessous (note tes réponses ici) :</label>
+            <textarea class="answer-textarea" placeholder="Case 1 (avant indéfiniment) : …&#10;Case 2 (si ___ = Vrai) : …&#10;Case 3 (Batterie chargée = ___) : …&#10;Case 4 (couleur ___) : …&#10;Case 5 (___ la LED) : …&#10;Case 6 (grand sinon) : …&#10;Case 7 (Batterie déchargée = ___) : …"></textarea>
+          </div>
+
+          <!-- Programme avec blancs -->
+          <h4 style="margin-top:1rem; margin-bottom:0.5rem">🔲 Programme à compléter :</h4>
+          <div class="prog-container">
+            <div class="prog-block start"><span class="prog-blank">case 1</span> indéfiniment</div>
+            <div class="prog-block condition i1">SI <span class="prog-blank">case 2</span> = Vrai ALORS</div>
+            <div class="prog-block condition i2">SI Batterie chargée = <span class="prog-blank">case 3</span> ALORS</div>
+            <div class="prog-block action i3">Allumer LED Alimentation couleur vert</div>
+            <div class="prog-block sinon i2">SINON</div>
+            <div class="prog-block action i3">Allumer LED Alimentation couleur <span class="prog-blank">case 4</span></div>
+            <div class="prog-block action i3">attendre 1 seconde</div>
+            <div class="prog-block action i3"><span class="prog-blank">case 5</span> la LED Alimentation</div>
+            <div class="prog-block action i3">attendre 1 seconde</div>
+            <div class="prog-block sinon i1"><span class="prog-blank">case 6</span></div>
+            <div class="prog-block condition i2">SI Batterie déchargée = <span class="prog-blank">case 7</span> ALORS</div>
+            <div class="prog-block action i3">Allumer LED Alimentation couleur rouge</div>
+            <div class="prog-block sinon i2">SINON</div>
+            <div class="prog-block action i3">Allumer LED Alimentation couleur vert</div>
+          </div>
+
+          <button class="btn-reveal" onclick="revealAnswer(this, 'answer-q4')">👁️ Voir la réponse</button>
+
+          <div class="answer-reveal" id="answer-q4">
+            <h4>✅ Programme complété — cases en vert</h4>
+            <div class="prog-container">
+              <div class="prog-block answer">répéter indéfiniment <span class="answer-badge">✅ Case 1 : répéter</span></div>
+              <div class="prog-block condition i1">SI <strong style="background:rgba(0,0,0,0.15);padding:0 5px;border-radius:4px">charge en cours</strong> = Vrai ALORS <span class="answer-badge" style="background:rgba(0,0,0,0.15)">✅ Case 2</span></div>
+              <div class="prog-block condition i2">SI Batterie chargée = <strong style="background:rgba(0,0,0,0.15);padding:0 5px;border-radius:4px">Vrai</strong> ALORS <span class="answer-badge" style="background:rgba(0,0,0,0.15)">✅ Case 3</span></div>
+              <div class="prog-block action i3">Allumer LED Alimentation couleur vert</div>
+              <div class="prog-block sinon i2">SINON</div>
+              <div class="prog-block answer i3">Allumer LED Alimentation couleur <strong>orange</strong> <span class="answer-badge">✅ Case 4</span></div>
+              <div class="prog-block action i3">attendre 1 seconde</div>
+              <div class="prog-block answer i3"><strong>Éteindre</strong> la LED Alimentation <span class="answer-badge">✅ Case 5</span></div>
+              <div class="prog-block action i3">attendre 1 seconde</div>
+              <div class="prog-block answer i1">SINON <span class="answer-badge">✅ Case 6</span></div>
+              <div class="prog-block condition i2">SI Batterie déchargée = <strong style="background:rgba(0,0,0,0.15);padding:0 5px;border-radius:4px">Vrai</strong> ALORS <span class="answer-badge" style="background:rgba(0,0,0,0.15)">✅ Case 7</span></div>
+              <div class="prog-block action i3">Allumer LED Alimentation couleur rouge</div>
+              <div class="prog-block sinon i2">SINON</div>
+              <div class="prog-block action i3">Allumer LED Alimentation couleur vert</div>
+            </div>
+
+            <table class="corr-table" style="margin-top:1rem">
+              <thead><tr><th>Case</th><th>Réponse</th><th>Justification</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>répéter</strong></td><td>Le programme tourne en boucle « en permanence » (doc 4)</td></tr>
+                <tr><td>2</td><td><strong>charge en cours</strong></td><td>1ère condition : la batterie est-elle en train de se charger ?</td></tr>
+                <tr><td>3</td><td><strong>Vrai</strong></td><td>Sous-condition : la batterie a-t-elle atteint son niveau chargé ?</td></tr>
+                <tr><td>4</td><td><strong>orange</strong></td><td>En charge mais pas encore pleine → LED clignote orange</td></tr>
+                <tr><td>5</td><td><strong>Éteindre</strong></td><td>Clignotement : 1 s allumée → 1 s éteinte (doc 4)</td></tr>
+                <tr><td>6</td><td><strong>SINON</strong></td><td>2ᵉ branche : batterie n'est pas en charge</td></tr>
+                <tr><td>7</td><td><strong>Vrai</strong></td><td>Si batterie déchargée → LED rouge</td></tr>
+              </tbody>
+            </table>
+
+            <div class="plusvalue" style="margin-top:0.8rem">
+              <h5>✨ Logique du programme</h5>
+              <p>Structure à double condition imbriquée : d'abord on vérifie si la batterie charge, puis si elle est pleine. Si la batterie ne charge pas, on vérifie si elle est déchargée. Le voyant vert « fixe » signale soit batterie pleine en charge, soit batterie en bon état hors charge.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-main">Corrigé interactif — Technologie 3ᵉ — Échographe portable</p>
+    <div class="footer-credit">
+      <span class="ai-badge">✨ Créé avec une IA générative</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+  function toggleTile(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  function revealAnswer(btn, id) {
+    const box = document.getElementById(id);
+    const isShown = box.classList.contains('show');
+    box.classList.toggle('show');
+    btn.classList.toggle('revealed');
+    btn.innerHTML = isShown
+      ? '👁️ Voir la réponse'
+      : '🙈 Masquer la réponse';
+  }
+</script>
+</body>
+</html>
